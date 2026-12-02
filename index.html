@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MultiTask – paid in-store tasks (demo)</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f6;--card:#fff;--ink:#0f2a33;--mute:#55707a;--line:#d3dfe2;--teal:#22c4b8;--tealink:#fff;--tag:#22c4b8;--tagink:#3a2b00;--bad:#b3261e;--ok:#1b7a46}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1a1f;--card:#14272e;--ink:#e6f1f3;--mute:#93aeb6;--line:#27424b;--teal:#22c4b8;--tealink:#06282c;--bad:#ff8a80;--ok:#6fdc9c}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--teal)}
+header{background:var(--ink);color:var(--bg);display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;padding:.8rem 1.2rem}
+header .logo{text-decoration:none;margin-right:auto;padding-top:10px;}
+header nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}header nav a{color:var(--bg);text-decoration:none;padding:.2rem 0;border-bottom:2px solid transparent}
+header nav a.on,header nav a:hover{border-color:var(--tag)}
+main{max-width:1050px;margin:0 auto;padding:3.5rem 1.2rem 4.5rem}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;font-weight:800;margin:.2em 0}h2{margin-top:0}
+.banner{background:var(--tag);color:var(--tagink);text-align:center;font-size:.9rem;padding:.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.1rem;margin-bottom:1rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tag{display:inline-block;background:var(--tag);color:var(--tagink);font-weight:600;border-radius:4px;padding:.1rem .5rem;font-size:.9rem}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:.05rem .6rem;font-size:.82rem;color:var(--mute);margin:0 .25rem .25rem 0}
+.btn{display:inline-block;background:var(--teal);color:var(--tealink);border:0;border-radius:6px;padding:.6rem 1.1rem;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--teal);border:2px solid var(--teal)}.btn.bad{background:var(--bad);color:#fff}
+.btn{transition:opacity .25s ease,background-color .25s ease,color .25s ease}.btn:hover:not(:disabled){opacity:.7}
+.btn:disabled{opacity:.55;cursor:default}
+label{display:block;font-weight:600;margin:.7rem 0 .2rem}
+input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{width:100%;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.checks label{display:inline-flex;gap:.4rem;align-items:center;font-weight:400;margin:.2rem 1rem .2rem 0}
+.row{display:grid;gap:0 1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.layout{display:grid;gap:1.2rem;grid-template-columns:270px 1fr}@media(max-width:760px){.layout{grid-template-columns:1fr}}
+:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.st{font-weight:600;border-radius:4px;padding:.1rem .5rem;font-size:.85rem}.st.Pending{background:var(--tag);color:var(--tagink)}.st.Approved{color:var(--ok);border:1px solid var(--ok)}.st.Rejected{color:var(--bad);border:1px solid var(--bad)}
+.tabs{display:flex;gap:.5rem;margin-bottom:1rem}.muted{color:var(--mute)}.big{font-size:1.2rem;max-width:34rem}
+#hero{position: relative; background: url(https://images.unsplash.com/photo-1684682997854-4444ce4a0b9c?q=80&w=1632&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);background-size: cover;background-position: center;background-repeat: no-repeat;background-color: black;color:#fff;padding:clamp(4rem,14vw,9rem) 1.2rem}
+#hero:before{content: '';position: absolute;top: 0;left: 0;right: 0;bottom: 0;background: linear-gradient(45deg, black, transparent);} #hero div{position: relative;max-width:1050px;margin:0 auto}#hero h1{font-size:clamp(2.6rem,9vw,5.6rem);max-width:14ch;margin:0 0 .3em}#hero p{font-size:1.25rem;max-width:34rem}
+.btn.light{background:#fff;color:#0f2a33}.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+.three{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:1.5rem 0 2rem}
+.cta{background:var(--teal);color:var(--tealink);border-radius:10px;padding:1.8rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-top:2rem}.cta h2{margin:0}
+.notice{background:var(--tag);color:var(--tagink);border-radius:8px;padding:.7rem 1rem;margin-bottom:1rem;font-weight:600}.notice a{color:var(--tagink)}
+footer{background:var(--ink);color:var(--bg);padding:2rem 1.2rem}footer .in{max-width:1050px;margin:0 auto;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+footer a{color:var(--bg);display:block;padding:.1rem 0}footer h3{margin:0 0 .4rem;color:var(--tag)}footer small{grid-column:1/-1;opacity:.7}
+body.white{--bg:#fff;--card:#fff;--ink:#1c1c1c;--mute:#666;--line:#e3e3e3;--teal:#0e7c86;--tealink:#fff}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:.85rem;color:var(--mute);border-bottom:2px solid var(--line);padding:.5rem}td{padding:.7rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+.split{display:grid;gap:1.2rem;grid-template-columns:2fr 1fr}@media(max-width:760px){.split{grid-template-columns:1fr}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:20}.modal .box{max-width:560px;width:100%;max-height:88vh;overflow:auto;margin:0}
+#toast{position:fixed;bottom:calc(1rem + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.7rem 1.2rem;border-radius:8px;display:none;z-index:9}
+</style></head><body>
+<div class="banner">Demo site – nothing here is saved to a server. Sign in with any details.</div>
+<header><a class="logo" href="#home">
+    <img src="multitask-logo.png" alt="MultiTask" style="width:200px;">
+</a><nav id="nav"></nav></header>
+<div id="hero"></div><main id="app"></main>
+<footer><div class="in"><div><h3>MultiTask Ltd</h3><p>Paid in-store tasks for local retailers and the people who live nearby.</p></div><div><h3>Explore</h3><a href="#tasks">Task listings</a><a href="#login">Log in</a><a href="#register">Register</a><a href="#manager">Manager</a></div><div><h3>Get in touch</h3><a href="#contact">Contact us</a><a href="mailto:hello@MultiTask.example">hello@MultiTask.example</a><span>01224 000 000</span></div><small>© 2026 MultiTask Ltd, 1 Example Street, Aberdeen AB10 1AA. Demo site – fictional company details.</small></div></footer><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RETAILERS=['Brightmart','Corner & Co','FreshField','HomeNest','PageTurner'];
+const TYPES={seated:'Seated',standing:'Standing',walking:'Walking around the store',lifting:'Some lifting',customer:'Customer interaction',independent:'Independent'};
+const ACT={low:'Low activity',mod:'Moderate activity',high:'High activity'};
+let tasks=[
+{id:1,title:'Shelf audit – cereal aisle',retailer:'Brightmart',addr:'12 Union St, Aberdeen',town:'aberdeen',miles:2,desc:'Check shelf labels match prices and report gaps.',pay:45,dur:3,unit:'hour',types:['standing','walking','independent'],act:'mod',extra:'Own phone for photos',status:'Approved'},
+{id:2,title:'Mystery shopper – checkout experience',retailer:'FreshField',addr:'4 Market Rd, Stonehaven',town:'stonehaven',miles:15,desc:'Visit, buy one item, and complete a short feedback form.',pay:25,dur:1,unit:'hour',types:['customer','standing'],act:'low',extra:'',status:'Approved'},
+{id:3,title:'Stockroom label sorting',retailer:'HomeNest',addr:'Unit 3, Kittybrewster Retail Park, Aberdeen',town:'aberdeen',miles:4,desc:'Sort and tag incoming boxes at a table.',pay:90,dur:1,unit:'day',types:['seated','independent'],act:'low',extra:'',status:'Approved'},
+{id:4,title:'New-range display build',retailer:'HomeNest',addr:'Unit 3, Kittybrewster Retail Park, Aberdeen',town:'aberdeen',miles:4,desc:'Assemble and arrange seasonal display units.',pay:140,dur:1,unit:'day',types:['standing','lifting','walking'],act:'high',extra:'Lifting up to 10kg',status:'Approved'},
+{id:5,title:'Bookshop stocktake',retailer:'PageTurner',addr:'8 Castle St, Inverurie',town:'inverurie',miles:17,desc:'Count stock with a handheld scanner.',pay:70,dur:6,unit:'hour',types:['standing','walking','independent'],act:'mod',extra:'',status:'Approved'},
+{id:6,title:'Customer survey at entrance',retailer:'Corner & Co',addr:'21 George St, Aberdeen',town:'aberdeen',miles:1,desc:'Ask shoppers three quick questions on a tablet.',pay:60,dur:4,unit:'hour',types:['customer','standing'],act:'low',extra:'',status:'Approved'},
+{id:101,owner:'Brightmart',title:'Weekend promo display set-up',retailer:'Brightmart',addr:'12 Union St, Aberdeen',town:'aberdeen',miles:2,desc:'Build and dress the front-of-store promotion stand.',pay:110,dur:1,unit:'day',types:['standing','lifting'],act:'high',extra:'Lifting up to 8kg',status:'Pending'},
+{id:102,owner:'PageTurner',title:'Window display photos',retailer:'PageTurner',addr:'8 Castle St, Inverurie',town:'inverurie',miles:17,desc:'Photograph the new window display from set angles.',pay:30,dur:2,unit:'hour',types:['standing','independent'],act:'low',extra:'',status:'Pending'}];
+try{const s=JSON.parse(localStorage.getItem('ts_tasks22'));if(s)tasks=s}catch(e){}
+let preRole='seeker',user=null;try{user=JSON.parse(localStorage.getItem('ts_user'))}catch(e){}
+let applied=[];try{applied=JSON.parse(localStorage.getItem('ts_applied'))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('ts_tasks',JSON.stringify(tasks));localStorage.setItem('ts_user',JSON.stringify(user));localStorage.setItem('ts_applied',JSON.stringify(applied))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)};
+const go=h=>{location.hash=h};
+const checks=(name,obj,sel=[])=>Object.entries(obj).map(([k,v])=>`<label><input type="checkbox" name="${name}" value="${k}" ${sel.includes(k)?'checked':''}>${v}</label>`).join('');
+const vals=(f,n)=>[...f.querySelectorAll(`[name=${n}]:checked`)].map(e=>e.value);
+const contactFor=t=>{const s=t.retailer.toLowerCase().replace(/[^a-z0-9]+/g,'');return{name:'Store manager',email:'tasks@'+s+'.example',phone:'01224 000 '+(100+s.length*7)}};
+const closeM=()=>document.querySelectorAll('.modal').forEach(m=>m.remove());
+const fmtDur=t=>t.dur+' '+t.unit+(t.dur>1?'s':'');
+function taskCard(t,extra=''){return `<article class="card"><span class="tag">£${t.pay}</span> <span class="chip">${fmtDur(t)}</span><h3 style="margin:.4rem 0 0">${esc(t.title)}</h3><p class="muted" style="margin:.1rem 0 .6rem">${esc(t.retailer)} · ${esc(t.addr)}${t.miles?' · '+t.miles+' mi':''}</p><p>${esc(t.desc)}</p><p>${t.types.map(k=>`<span class="chip">${TYPES[k]}</span>`).join('')}<span class="chip">${ACT[t.act]||'No activity preference'}</span></p>${t.extra?`<p class="muted">Extra: ${esc(t.extra)}</p>`:''}${extra}</article>`}
+const V={
+home:()=>`<section><h2>A simple way to get small jobs done in store</h2><p class="big">MultiTask connects shops that have a few hours of work with people nearby who would like to do it. Retailers list a task with the pay, the time it takes and the physical demands.</p>
+<div class="three"><div><h3>Retailers post</h3><p class="muted">Describe the task, set the pay and say whether it means standing, lifting or talking to customers.</p></div><div><h3>Managers check</h3><p class="muted">Each submission is reviewed and approved before it appears on the listing.</p></div><div><h3>Seekers apply</h3><p class="muted">Filter by distance, retailer and energy level, then apply to tasks that suit you.</p></div></div></section>
+<div class="grid"><div class="card"><h2>See what’s available</h2><p>Browse approved tasks and filter them to fit your day.</p><a class="btn" href="#tasks">View task listings</a></div>
+<div class="card"><h2>Ready to start?</h2><p>Log in as a retailer or task seeker, or create a new account.</p><a class="btn" href="#login">Log in or register</a></div></div>
+<div class="cta"><h2>Questions about MultiTask?</h2><a class="btn light" href="#contact">Contact us</a></div>`,
+tasks:()=>`<div class="notice">Need to submit a task? <a href="#login">Log in to the retailer portal</a>.</div><h1 style="font-size:2.2rem">Task listings</h1><div class="layout"><form id="flt" class="card" style="align-self:start">
+<label for="q">Search by location</label><input type="text" id="q" name="q" placeholder="e.g. Aberdeen">
+<label for="rt">Preferred retailer</label><select id="rt" name="rt"><option value="">All retailers</option>${RETAILERS.map(r=>`<option>${r}</option>`).join('')}</select>
+<label for="mi">Distance</label><select id="mi" name="mi"><option value="5">Within 5 miles</option><option value="10">Within 10 miles</option><option value="20">Within 20 miles</option><option value="999" selected>Any distance</option></select>
+<label>Type of task</label><div class="checks">${checks('ty',TYPES)}</div>
+<label for="ac">Energy level</label><select id="ac" name="ac"><option value="">No preference</option>${Object.entries(ACT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+<label for="mp">Minimum payment (£)</label><input type="number" id="mp" name="mp" min="0" value="0">
+<label for="du">Duration</label><select id="du" name="du"><option value="">Any</option><option value="hour">Hours</option><option value="day">Days</option></select></form>
+<div><p id="count" class="muted" aria-live="polite"></p><div id="list"></div></div></div>`,
+retailer:()=>{if(!user||user.role!=='retailer')return gate('retailer');const mine=tasks.filter(t=>t.owner===user.name||t.status!=='Approved'&&t.owner===user.name);
+return `<h1 style="font-size:2.2rem">${esc(user.name)}</h1><div class="tabs"><button class="btn" data-tab="new">Submit a task</button><button class="btn alt" data-tab="track">Track tasks</button><button class="btn alt" data-tab="stores">Stores</button></div><div id="tab"></div>`},
+seeker:()=>{if(!user||user.role!=='seeker')return gate('seeker');const p=user.p||{};
+return `<h1 style="font-size:2.2rem">Hello, ${esc(user.name)}</h1><div class="grid"><div class="card"><h2>Your profile</h2><p>Postcode: <b>${esc(p.postcode||'–')}</b><br>Travel: <b>${esc(p.travel||'–')}</b><br>Favourite brands: <b>${esc(p.brands||'–')}</b></p><p>${(p.types||[]).map(k=>`<span class="chip">${TYPES[k]}</span>`).join('')||'<span class="muted">No task types chosen</span>'}</p><p>Activity: <b>${ACT[p.act]||'No preference'}</b><br>Available: <b>${esc((p.days||[]).join(', ')||'–')}</b> ${esc(p.time||'')}</p></div>
+<div class="card"><h2>Your applications</h2>${applied.length?applied.map(id=>{const t=tasks.find(x=>x.id===id);return t?`<p><b>${esc(t.title)}</b><br><span class="muted">${esc(t.retailer)}</span> <span class="st Pending">Applied</span></p>`:''}).join(''):'<p class="muted">None yet. <a href="#tasks">Browse tasks</a> to apply.</p>'}</div></div>`},
+manager:()=>{const P=tasks.filter(t=>t.status==='Pending'),A=tasks.filter(t=>t.status==='Approved');
+const tbl=(l,e)=>l.length?`<div style="overflow-x:auto"><table><thead><tr><th>Task</th><th>Retailer</th><th>Pay</th><th>Duration</th><th></th></tr></thead><tbody>${l.map(t=>`<tr><td><b>${esc(t.title)}</b><br><span class="muted">${esc(t.addr)}</span></td><td>${esc(t.retailer)}</td><td>£${t.pay}</td><td>${fmtDur(t)}</td><td><button class="btn alt" data-info="${t.id}">More info</button></td></tr>`).join('')}</tbody></table></div>`:`<p class="muted">${e}</p>`;
+return `<h1 style="font-size:2.2rem">Manager review</h1><p class="muted">Internal view. Approved tasks go live on the public listing.</p><div class="card"><h2>Awaiting review (${P.length})</h2>${tbl(P,'Nothing waiting for review.')}</div><div class="card"><h2>Approved tasks (${A.length})</h2>${tbl(A,'No approved tasks yet.')}</div>`},
+contact:()=>`<h1 style="font-size:2.2rem">Contact us</h1><div class="split"><form class="card" id="cf"><label for="n">Name</label><input type="text" id="n" required><label for="e">Email</label><input type="email" id="e" required><label for="r">I am a</label><select id="r"><option>Task seeker</option><option>Retailer</option></select><label for="m">Message</label><textarea id="m" rows="6" required></textarea><p><button class="btn">Send message</button></p></form>
+<aside class="card" style="align-self:start"><h2>Find us</h2><p><b>MultiTask Ltd</b><br>1 Example Street<br>Aberdeen AB10 1AA</p><p><b>Email</b><br><a href="mailto:hello@MultiTask.example">hello@MultiTask.example</a></p><p><b>Phone</b><br>01224 000 000</p><p><b>Opening hours</b><br>Mon–Fri, 9am–5pm</p></aside></div>`,
+login:()=>`<h1 style="font-size:2.2rem;text-align:center">Log in</h1><div class="card" style="max-width:460px;margin:0 auto"><h2>Who are you logging in as?</h2><p><a class="btn" href="#login-retailer" style="display:block;text-align:center">I’m a retailer</a></p><p><a class="btn alt" href="#login-seeker" style="display:block;text-align:center">I’m a task seeker</a></p></div>`,
+'login-retailer':()=>loginForm('retailer','Retailer log in','Post tasks and track their approval.'),
+'login-seeker':()=>loginForm('seeker','Task seeker log in','Find tasks and manage your applications.'),
+register:()=>`<h1 style="font-size:2.2rem">Create an account</h1><form class="card" id="rf" style="max-width:640px"><label for="r">I am a</label><select id="r"><option value="seeker">Task seeker</option><option value="retailer">Retailer</option></select><div class="row"><div><label for="n">Name (or company name)</label><input type="text" id="n" required></div><div><label for="e">Email</label><input type="email" id="e" required></div><div><label for="ph">Phone</label><input type="text" id="ph"></div><div><label for="pw">Password</label><input type="password" id="pw" required></div></div>
+<div id="rs" hidden><label for="addr">First store address</label><input type="text" id="addr"></div>
+<div id="ss"><div class="row"><div><label for="pc">Home postcode</label><input type="text" id="pc"></div><div><label for="tr">Preferred travel distance</label><select id="tr"><option>5 miles</option><option>10 miles</option><option>20 miles</option><option>Any distance</option></select></div></div>
+<label for="br">Preferred shops or brands</label><input type="text" id="br" placeholder="e.g. Brightmart, FreshField">
+<label>Tasks you feel comfortable with</label><div class="checks">${checks('ty',TYPES)}</div>
+<label for="ac">Activity level</label><select id="ac"><option value="">No preference</option>${Object.entries(ACT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+<label>Availability</label><div class="checks">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<label><input type="checkbox" name="dy" value="${d}">${d}</label>`).join('')}</div>
+<label for="tm">Usual times</label><input type="text" id="tm" placeholder="e.g. mornings, after 5pm"></div><p><button class="btn">Create account</button></p></form>`
+};
+function loginForm(r,h,d){return `<h1 style="font-size:2.2rem;text-align:center">${h}</h1><form class="card" data-role="${r}" id="lf-${r}" style="max-width:460px;margin:0 auto"><p class="muted">${d}</p><label for="e">Email</label><input type="email" id="e" required><label for="p">Password</label><input type="password" id="p" required><p><button class="btn">Log in</button></p><hr style="border:0;border-top:1px solid var(--line)"><p class="muted">New here?</p><button type="button" class="btn alt" data-reg="${r}">Register as a ${r==='retailer'?'retailer':'task seeker'}</button> <a href="#login" style="margin-left:.5rem">Back</a></form>`}
+function info(id){const t=tasks.find(x=>x.id==id),c=contactFor(t);const m=document.createElement('div');m.className='modal';m.dataset.close=1;m.innerHTML=`<div class="box card" role="dialog" aria-modal="true"><span class="st ${t.status}">${t.status}</span><h2 style="margin:.4rem 0">${esc(t.title)}</h2><p class="muted">${esc(t.retailer)} · ${esc(t.addr)}</p><p>${esc(t.desc)}</p><p><b>Payment:</b> £${t.pay}<br><b>Duration:</b> ${fmtDur(t)}<br><b>Physical requirements:</b> ${t.types.map(k=>TYPES[k]).join(', ')||'None listed'}<br><b>Activity level:</b> ${ACT[t.act]||'No preference'}<br><b>Extra requirements:</b> ${esc(t.extra)||'None'}</p><h3>Retailer contact</h3><p>${c.name}<br>${c.email}<br>${c.phone}</p><p>${t.status==='Pending'?`<button class="btn" data-act="Approved" data-id="${t.id}">Approve</button> <button class="btn bad" data-act="Rejected" data-id="${t.id}">Reject</button> `:''}<button class="btn alt" data-close="1">Close</button></p></div>`;document.body.appendChild(m)}
+function gate(role){return `<div class="card"><h2>${role==='retailer'?'Retailer':'Task seeker'} portal</h2><p>Log in or create an account to continue.</p><a class="btn" href="#login">Log in</a> <a class="btn alt" href="#register">Register</a></div>`}
+function tabNew(){return `<form class="card" id="tf"><h2>Submit a new task</h2><div class="row"><div><label for="ti">Task title</label><input type="text" id="ti" required></div><div><label for="rr">Retailer</label><input type="text" id="rr" value="${esc(user.name)}" required></div></div>
+<label for="ad">Store address</label><input type="text" id="ad" required><label for="de">Task description</label><textarea id="de" rows="3" required></textarea>
+<div class="row"><div><label for="pa">Payment (£)</label><input type="number" id="pa" min="1" required></div><div><label for="du">Duration</label><input type="number" id="du" min="1" value="1" required></div><div><label for="un">Per</label><select id="un"><option value="hour">Hour(s)</option><option value="day">Day(s)</option></select></div></div>
+<label>Physical task requirements</label><div class="checks">${checks('ty',{standing:'Standing task',seated:'Seated task',lifting:'Some lifting required',walking:'Walking around the store'})}</div>
+<label>Energy and activity level</label><div class="checks">${[['low','Low activity'],['mod','Moderate activity'],['high','High activity'],['','No preference']].map(([v,l],i)=>`<label><input type="radio" name="ac" value="${v}" ${i==3?'checked':''}>${l}</label>`).join('')}</div>
+<label for="ex">Extra requirements</label><textarea id="ex" rows="2"></textarea><p><button class="btn">Submit for approval</button></p></form>`}
+function tabTrack(){const m=tasks.filter(t=>t.owner===user.name);return `<h2>Your submitted tasks</h2>${m.length?m.map(t=>taskCard(t,`<span class="st ${t.status}">${t.status==='Pending'?'Pending manager review':t.status}</span>`)).join(''):'<div class="card muted">No tasks submitted yet.</div>'}`}
+function tabStores(){return `<div class="card"><h2>Your stores</h2><p>${esc(user.addr||'No store added yet')}</p><p class="muted">Demo only: a full version would let you add several stores with map locations.</p></div>`}
+function filter(){const f=$('#flt'),q=f.q.value.trim().toLowerCase(),ty=vals(f,'ty'),mi=+f.mi.value,mp=+f.mp.value||0;
+const r=tasks.filter(t=>t.status==='Approved'&&(!q||(t.addr+t.town).toLowerCase().includes(q))&&(!f.rt.value||t.retailer===f.rt.value)&&(t.miles<=mi||!t.miles)&&(!ty.length||ty.every(k=>t.types.includes(k)))&&(!f.ac.value||t.act===f.ac.value)&&t.pay>=mp&&(!f.du.value||t.unit===f.du.value));
+$('#count').textContent=r.length+' task'+(r.length==1?'':'s')+' found. Distances are simulated from Aberdeen.';
+$('#list').innerHTML=r.length?r.map(t=>taskCard(t,applied.includes(t.id)?'<button class="btn" disabled>Applied</button>':`<button class="btn" data-apply="${t.id}">Apply</button>`)).join(''):'<div class="card">No tasks match. Try widening the distance or clearing a filter.</div>'}
+function render(){const h=(location.hash||'#home').slice(1);const v=V[h]?h:'home';$('#app').innerHTML=V[v]();
+const c=k=>v==k?'on':'';
+$('#nav').innerHTML=`<a href="#tasks" class="${c('tasks')}">Tasks</a>`+(user?`<a href="#${user.role}" class="${c(user.role)}">My account</a>`:`<a href="#login" class="${(v.startsWith('login')?'on':'')}">Log in</a>`)+`<a href="#contact" class="${c('contact')}">Contact</a><a href="#manager" class="${c('manager')}">Manager</a>`+(user?`<a href="#" id="out">Log out</a>`:'');
+$('#hero').innerHTML=v==='home'?'<div><h1>Small tasks.<br> Big Opportunities.</h1><p>Discover flexible, paid tasks at local shops and businesses, or post a task for someone nearby to complete.</p><a class="btn light" href="#login">Log in or register</a> <a class="btn ghost" href="#tasks">Browse tasks</a></div>':'';
+if(v==='tasks'){$('#flt').addEventListener('input',filter);filter()}
+if(v==='retailer'&&user&&user.role==='retailer'){const show=t=>{$('#tab').innerHTML={new:tabNew,track:tabTrack,stores:tabStores}[t]()};show('new');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab))}
+if(v==='register'){const r=$('#r');r.onchange=()=>{$('#rs').hidden=r.value!=='retailer';$('#ss').hidden=r.value==='retailer'};r.value=preRole;r.onchange()}
+window.scrollTo(0,0)}
+document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id,g=x=>$('#'+x)?.value;
+if(id.startsWith('lf')){user={role:e.target.dataset.role,name:e.target.querySelector('[type=email]').value.split('@')[0]};save();toast('Logged in');go(user.role)}
+if(id==='rf'){const role=g('r');user={role,name:g('n'),addr:g('addr'),p:{postcode:g('pc'),travel:g('tr'),brands:g('br'),types:vals(e.target,'ty'),act:g('ac'),days:vals(e.target,'dy'),time:g('tm')}};save();toast('Account created');go(role)}
+if(id==='cf'){e.target.reset();toast('Message sent (demo)')}
+if(id==='tf'){tasks.push({id:Date.now(),owner:user.name,title:g('ti'),retailer:g('rr'),addr:g('ad'),town:'',miles:0,desc:g('de'),pay:+g('pa'),dur:+g('du'),unit:g('un'),types:vals(e.target,'ty'),act:e.target.ac.value,extra:g('ex'),status:'Pending'});save();toast('Submitted for approval');document.querySelector('[data-tab=track]').click()}});
+document.addEventListener('click',e=>{const t=e.target;
+if(t.id==='out'){e.preventDefault();user=null;save();go('home');render()}
+if(t.dataset.close)closeM();
+if(t.dataset.info)info(t.dataset.info);
+if(t.dataset.reg){preRole=t.dataset.reg;go('register')}
+if(t.dataset.apply){if(!user||user.role!=='seeker'){toast('Log in as a task seeker to apply');return go('login')}applied.push(+t.dataset.apply);save();t.textContent='Applied';t.disabled=true;toast('Application sent')}
+if(t.dataset.act){tasks.find(x=>x.id==t.dataset.id).status=t.dataset.act;save();closeM();toast(t.dataset.act);render()}});
+(()=>{const cols=['%23ffc83d','%230e7c86','%23e8eef0','%23d9534f','%2368b0ab'];let x='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="600" fill="%23123f48"/>',n=7;for(let r=0;r<4;r++){let px=10+(r%2)*25;const y=150*(r+1);while(px<1200){const w=30+(n=(n*37+11)%50),h=40+(n*7)%75;x+=`<rect x="${px}" y="${y-h}" width="${w}" height="${h}" rx="3" fill="${cols[n%5]}" opacity=".85"/>`;px+=w+6}x+=`<rect y="${y}" width="1200" height="12" fill="%230a2a30"/>`}
+document.documentElement.style.setProperty('--heroimg','url("data:image/svg+xml,'+x.replace(/</g,'%3C').replace(/>/g,'%3E').replace(/"/g,"'")+'</svg>'.replace(/</g,'%3C').replace(/>/g,'%3E')+'")')})();
+addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+addEventListener('hashchange',()=>{closeM();render()});render();
+</script></body></html>
