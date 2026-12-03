@@ -5,8 +5,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f1f5f6;--card:#fff;--ink:#0f2a33;--mute:#55707a;--line:#d3dfe2;--teal:#22c4b8;--tealink:#fff;--tag:#22c4b8;--tagink:#3a2b00;--bad:#b3261e;--ok:#1b7a46}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1a1f;--card:#14272e;--ink:#e6f1f3;--mute:#93aeb6;--line:#27424b;--teal:#22c4b8;--tealink:#06282c;--bad:#ff8a80;--ok:#6fdc9c}}
+:root{color-scheme:dark;--bg:#0c1a1f;--card:#14272e;--ink:#e6f1f3;--mute:#93aeb6;--line:#27424b;--teal:#22c4b8;--tealink:#06282c;--tag:#22c4b8;--tagink:#3a2b00;--bad:#ff8a80;--ok:#6fdc9c}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 a{color:var(--teal)}
@@ -41,7 +40,6 @@ input[type=text],input[type=email],input[type=password],input[type=number],selec
 .notice{background:var(--tag);color:var(--tagink);border-radius:8px;padding:.7rem 1rem;margin-bottom:1rem;font-weight:600}.notice a{color:var(--tagink)}
 footer{background:var(--ink);color:var(--bg);padding:2rem 1.2rem}footer .in{max-width:1050px;margin:0 auto;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 footer a{color:var(--bg);display:block;padding:.1rem 0}footer h3{margin:0 0 .4rem;color:var(--tag)}footer small{grid-column:1/-1;opacity:.7}
-body.white{--bg:#fff;--card:#fff;--ink:#1c1c1c;--mute:#666;--line:#e3e3e3;--teal:#0e7c86;--tealink:#fff}
 table{width:100%;border-collapse:collapse}th{text-align:left;font-size:.85rem;color:var(--mute);border-bottom:2px solid var(--line);padding:.5rem}td{padding:.7rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
 .split{display:grid;gap:1.2rem;grid-template-columns:2fr 1fr}@media(max-width:760px){.split{grid-template-columns:1fr}}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:20}.modal .box{max-width:560px;width:100%;max-height:88vh;overflow:auto;margin:0}
